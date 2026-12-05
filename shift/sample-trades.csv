@@ -1,0 +1,3 @@
+id,account,symbol,exchange,side,entryTime,entryPrice,stopPrice,target1,target2,target3,margin,leverage,riskPct,status,exitTime,exitPrice,realizedPnl,notes,strategy
+csv-sample-btc-long,main,BTC-USDT,okx,long,1795802134,58400,57950,59300,60100,61200,,,1,open,,,,"CSV import demo — long",trend-continuation
+csv-sample-eth-short,micro,ETH-USDT,blofin,short,1795931734,1660,1680,1640,1620,,50,20,,open,,,,"CSV import demo — short",fade
