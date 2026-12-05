@@ -53,9 +53,22 @@ Divergences" script does (MPL-2.0), plus LazyBear's public WaveTrend:
   / `OS 1 Solid`.
 - Green **buy** dot: `wt1` crosses up through `wt2` while `wt2 <= -53`.
   Red **sell** dot: `wt1` crosses down through `wt2` while `wt2 >= 53`.
-- Money-flow **area**: the open "RSI+MFI Area" formula (historical name —
-  it is not a literal RSI+MFI blend) used in that public script, after
-  andreholanda73: `SMA( ((close-open)/(high-low)) * 150, 60 )`.
+- Money-flow **area** (toggle **VuManChu area**, default on): the open
+  "RSI+MFI Area" formula (historical name — it is not a literal RSI+MFI
+  blend) used in that public script, after andreholanda73:
+  `SMA( ((close-open)/(high-low)) * 150, 60 )`.
+- **Money Flow (fitted ~92%)** (toggle, default on): a *black-box* OLS
+  fit to Market Cipher B's G/R Wave, not the paid script. Preferred
+  formula (candidate #1) is
+  `intercept + a·HA_body_SMA(60) + b·(0.85·HA_body_SMA(60) + 0.15·completed_16×_HTF_HA_MF) + c·(MFI(60)−50)`
+  with coefficients frozen from the BTC 1H train half
+  (mean holdout corr **0.9192** on BTC 1H time-split, ETH 1H, BTC 4H,
+  BTC 15m). If a completed 16× higher-timeframe series or volume is
+  unavailable, Shift falls back to candidate #2
+  (`HA_body_SMA(60) + regular body SMA(60) + (MFI(60)−50)`, holdout
+  **0.9184**). Causal only — no future bars. The line is drawn in amber
+  on the same scale as the VuManChu area. Details:
+  `desk/shift-mc-fit/reports/mf_fit_summary.md`.
 - WaveTrend divergences: the same confirmed-pivot logic as Shift's RSI
   divergences, applied to `wt2` versus price.
 
@@ -70,8 +83,10 @@ A black-box drift harness (no protected code) lives at
 `/workspace/desk/shift-mc-fit`. It compares these open series to a CSV
 export of Market Cipher B (or, when present, Squeeze) readings on the
 **same OHLC**. WaveTrend on those exports matched `Lt Blue Wave` / `Blue Wave`
-to floating-point noise after EMA warmup; money flow is fitted separately
-because that is where paid Cipher is known to differ.
+to floating-point noise after EMA warmup. The VuManChu money-flow area
+holds about 0.82 mean holdout correlation vs G/R Wave; the fitted line
+(~0.92) is a public-math approximation of that gap, still not the paid
+script.
 
 ## Phone layout
 
