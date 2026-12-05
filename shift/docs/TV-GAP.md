@@ -50,11 +50,11 @@ Each row is a single capability — not a marketing bullet. Keep it one feature 
 
 | TradingView capability                                                      | Status        | Notes |
 | --------------------------------------------------------------------------- | ------------- | ----- |
-| 100+ built-in indicators                                                    | **Partial**   | Built-in library expanded in the BTC-BOT port: SMA, EMA, DEMA, TEMA, WMA, VWAP, MACD, RSI, ATR, Bollinger, Stochastic, Williams %R, ROC, OBV, CMF, Donchian, Keltner, volume, fib helpers, rolling max/min/mean/std, shift / diff / crossover / crossunder, RSI divergences, SFP, and `ta.expectancy` + `ta.promotion` (champion-vs-challenger). |
+| 100+ built-in indicators                                                    | **Partial**   | Built-in library expanded in the BTC-BOT port: SMA, EMA, DEMA, TEMA, WMA, VWAP, MACD, RSI, ATR, Bollinger, Stochastic, Williams %R, ROC, OBV, CMF, Donchian, Keltner, volume, fib helpers, rolling max/min/mean/std, shift / diff / crossover / crossunder, RSI divergences, SFP, and `ta.expectancy` + `ta.promotion` (champion-vs-challenger). Toggleable panes: RSI(14), **Squeeze (open)** (LazyBear public Squeeze Momentum — not paid TTM Squeeze), **Cipher B (open)** (WaveTrend + VuManChu public math — not paid Market Cipher B). See `docs/OPEN_INDICATORS.md`. |
 | "Community scripts" / public indicator library                              | **Out of scope** | No marketplace; scripts are files under `scripts/` in this repo. |
 | Indicator templates (save parameter presets)                                | **Partial**   | `meta.inputs` with defaults; no named preset system yet. |
 | Favorites toolbar                                                           | **Missing**   | — |
-| Non-overlay sub-panes, per-indicator pane assignment                        | **Partial**   | Scripts can choose `pane: 'price' / 'rsi' / 'extra'`. |
+| Non-overlay sub-panes, per-indicator pane assignment                        | **Partial**   | Scripts can choose `pane: 'price' / 'rsi' / 'extra'`. Built-in RSI, Squeeze (open), and Cipher B (open) each get their own pane; **Collapse panes** keeps the price chart usable on a phone. |
 | Data window (live values of every plot at cursor)                           | **Missing**   | Crosshair shows OHLC only. |
 
 ## 4. Pine Script / scripting
@@ -160,6 +160,13 @@ pulled in (commit `TBD`, rewritten in TypeScript to fit Shift's script API):
 | `forward_test.py` close-accounting bug                                                 | **Excluded** | — |
 | `StrategyChart` margin math; TradingView `tv.js` widget                                | **Excluded** | We use Lightweight Charts directly. |
 | MUI; YouTube/Sheets/ML/LLM; `frankie_loader`                                           | **Excluded** | Out of scope. |
+
+## Open-source panes vs paid TradingView indicators (2026-12-05)
+
+| TradingView capability | Status | Notes |
+| ---------------------- | ------ | ----- |
+| TTM Squeeze (paid) | **Partial** | Shift shows **Squeeze (open)**, an approximation of LazyBear's *public* Squeeze Momentum (BB(20,2) inside KC(20, 1.5×SMA(TR)), linreg momentum, 4-color hist, on/fired dots). Not John Carter's paid TTM Squeeze. |
+| Market Cipher B (paid) | **Partial** | Shift shows **Cipher B (open)** from public WaveTrend + VuManChu Cipher B *open-source* logic (wt1/wt2, ±53/±60, OS/OB cross dots, RSI+MFI Area money flow, WT divergences). Not the paid Market Cipher B script. Money-flow drift vs a Cipher export is measured by the black-box harness in `desk/shift-mc-fit` — we do not copy protected code. |
 
 ## How to keep this current
 
