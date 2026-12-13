@@ -51,13 +51,20 @@ Divergences" script does (MPL-2.0), plus LazyBear's public WaveTrend:
 - Levels at **±53** (trigger) and **±60** (solid), matching the open script
   and confirmed on Market Cipher B *exports* as `Trigger 1/2` and `OB 1 Solid`
   / `OS 1 Solid`.
+- Yellow **VWAP** wave: a causal, volume-weighted oscillator (not wt1 - wt2).
+  Rolling 48-bar VWAP of hlc3, deviation of price from it as a fraction,
+  normalised by its own 48-bar EMA of |deviation| and scaled so a typical
+  swing is about +-15 on the pane. Flat zero when the feed has no volume.
+- Optional **RSI / Stoch RSI** layer: RSI(14) (purple) and Stochastic RSI
+  (14/14/3/3; K green when K >= D, red when K < D; D faint dotted), both
+  recentred on 50 and drawn on the pane's -120..+120 scale.
 - Green **buy** dot: `wt1` crosses up through `wt2` while `wt2 <= -53`.
   Red **sell** dot: `wt1` crosses down through `wt2` while `wt2 >= 53`.
 - Money-flow **area** (toggle **VuManChu area**, default on): the open
   "RSI+MFI Area" formula (historical name — it is not a literal RSI+MFI
   blend) used in that public script, after andreholanda73:
   `SMA( ((close-open)/(high-low)) * 150, 60 )`.
-- **Money Flow (fitted ~92%)** (toggle, default on): a *black-box* OLS
+- **Money Flow (approx., r=0.92)** (toggle, default on): a *black-box* OLS
   fit to Market Cipher B's G/R Wave, not the paid script. Preferred
   formula (candidate #1) is
   `intercept + a·HA_body_SMA(60) + b·(0.85·HA_body_SMA(60) + 0.15·completed_16×_HTF_HA_MF) + c·(MFI(60)−50)`

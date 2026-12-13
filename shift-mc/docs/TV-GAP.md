@@ -21,13 +21,13 @@ pages document; we do not infer unlisted features.
 | **Done**        | Shipped. Includes commit sha and date.                                                 |
 | **Out of scope**| Deliberately not building this (usually because Shift stays public-data + paper-only). |
 
-Each row is a single capability — not a marketing bullet. Keep it one feature per row.
 
 ---
 
 ## 1. Charting and drawings
 
-| TradingView capability                                                      | Status        | Notes || --------------------------------------------------------------------------- | ------------- | ----- |
+| TradingView capability                                                      | Status        | Notes |
+| --------------------------------------------------------------------------- | ------------- | ----- |
 | Candlestick, bar, line, area, Heikin-Ashi, Renko, Kagi, Point-and-Figure, Range bars, baseline, line break | **Partial**   | Candlestick only via Lightweight Charts. |
 | 50+ built-in drawing tools (trendlines, channels, fib tools, Gann, pitchforks, text, arrows, measure, long/short positions, …) | **Partial**   | Long/short *position box* via our custom `ISeriesPrimitive`, plus entry / stop / per-target / approximate-liquidation price lines auto-drawn for every open trade on the active chart (see `src/chart/chartLines.ts`, ported from gitSITTI/BTC-BOT). No freehand lines or fibs yet. |
 | Multi-chart layout (2/4/6/8 panes, independent symbols)                     | **Missing**   | Single chart pane. |
@@ -142,10 +142,11 @@ Each row is a single capability — not a marketing bullet. Keep it one feature 
 ## BTC-BOT port log
 
 Edgar's private gitSITTI/BTC-BOT repo is MIT and his own code. The port
-pulled in (commit `TBD`, rewritten in TypeScript to fit Shift's script API):
+pulled in (rewritten in TypeScript to fit Shift's script API):
 
 | Item                                                                                   | Status   | Where it lives                                                                                               |
-| -------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------ || `engine/orchestration/expectancy.py` + `ExpectancyMetrics` / promotion gate            | **Done** | `src/script/expectancy.ts`, wired into BacktestPanel. Tests: `scripts/expectancy.v1.test.js` (4/4).          |
+| -------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------ |
+| `engine/orchestration/expectancy.py` + `ExpectancyMetrics` / promotion gate            | **Done** | `src/script/expectancy.ts`, wired into BacktestPanel. Tests: `scripts/expectancy.v1.test.js` (4/4).          |
 | `engine/indicators/technical.py` indicator registry (spec only)                        | **Done** | TA helpers in `src/script/ta/basic.ts`: DEMA, TEMA, WMA, Bollinger, Stochastic, Williams %R, ROC, OBV, CMF, Donchian, Keltner. Tests: `scripts/ta-helpers.v1.test.js` (6/6). |
 | `engine/indicators/custom.py` helper names (no eval sandbox)                           | **Done** | `mean / std / shift / diff / crossover / crossunder / highest / lowest / ema` added to `ctx.ta`.             |
 | `web/src/utils/chartLines.ts` + `chartMarkers.ts`                                      | **Done** | `src/chart/chartLines.ts` + `src/chart/chartMarkers.ts`, using `PaperTrade` (not broker types).              |
@@ -166,12 +167,4 @@ pulled in (commit `TBD`, rewritten in TypeScript to fit Shift's script API):
 | TradingView capability | Status | Notes |
 | ---------------------- | ------ | ----- |
 | TTM Squeeze (paid) | **Partial** | Shift shows **Squeeze (open)**, an approximation of LazyBear's *public* Squeeze Momentum (BB(20,2) inside KC(20, 1.5×SMA(TR)), linreg momentum, 4-color hist, on/fired dots). Not John Carter's paid TTM Squeeze. |
-| Market Cipher B (paid) | **Partial** | Shift shows **Cipher B (open)** from public WaveTrend + VuManChu Cipher B *open-source* logic (wt1/wt2, ±53/±60, OS/OB cross dots, RSI+MFI Area money flow, WT divergences). Not the paid Market Cipher B script. Money-flow drift vs a Cipher export is measured by the black-box harness in `desk/shift-mc-fit` — we do not copy protected code. |
-
-## How to keep this current
-
-* **Whenever a feature lands**, update the matching row in this file: move it from **Missing/Planned** to **Done** with the date and short commit sha (e.g. `**Done** (2026-11-29, abc1234)`), or upgrade a **Partial** row with what changed.
-* **Whenever a feature is intentionally dropped**, flip it to **Out of scope** and say why.
-* **Don't add aspirational rows** — every row must describe something TradingView actually documents today.
-* **Don't delete rows** when a feature is shipped. Rewrite the status in place so the file stays a diff-able history.
-* The in-app tab "Gaps vs TV" renders this exact file over the dev server's `/__file/docs/TV-GAP.md` endpoint — editing the Markdown is enough.
+| Market Cipher B (paid) | **Partial** | Shift shows **Cipher B (open)** from public WaveTrend + VuManChu Cipher B *open-source* logic (wt1/wt2, ±53/±60, OS/OB cross dots, RSI+MFI Area money flow, a volume-weighted VWAP wave, an optional RSI / Stochastic RSI layer, WT divergences). Not the paid Market Cipher B script. The fitted Money Flow cloud is a black-box approximation (level correlation r=0.92; sign, crossings and timing not yet measured) — we do not copy protected code. |
