@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "generatedAt": "2026-11-29T00:00:00Z",
+  "source": "sample fixture for paper-charts (Edgar's paper-trader schema v1)",
+  "trades": [
+    {
+      "id": "pt-2026-1127-btc-long-01",
+      "account": "main",
+      "symbol": "BTC-USDT",
+      "exchange": "okx",
+      "side": "long",
+      "entryTime": 1795802134,
+      "entryPrice": 58400,
+      "stopPrice": 57950,
+      "targets": [
+        { "price": 59300, "label": "T1", "weight": 0.5 },
+        { "price": 60100, "label": "T2", "weight": 0.3 },
+        { "price": 61200, "label": "T3", "weight": 0.2 }
+      ],
+      "riskPct": 1,
+      "status": "open",
+      "notes": "Daily S/R bounce + RSI bull div on 1H.",
+      "strategy": "trend-continuation",
+      "tags": ["div", "s/r"]
+    },
+    {
+      "id": "pt-2026-1124-btc-short-01",
+      "account": "micro",
+      "symbol": "BTC-USDT",
+      "exchange": "blofin",
+      "side": "short",
+      "entryTime": 1795542934,
+      "entryPrice": 60050,
+      "stopPrice": 60500,
+      "targets": [
+        { "price": 59200, "label": "T1", "weight": 0.5 },
+        { "price": 58400, "label": "T2", "weight": 0.5 }
+      ],
+      "margin": 50,
+      "leverage": 25,
+      "status": "win",
+      "exitTime": 1795802000,
+      "exitPrice": 58550,
+      "realizedPnl": 31.2,
+      "notes": "SFP into 60.5k liquidity; exited half T1, trail to T2.",
+      "strategy": "sfp-reclaim",
+      "tags": ["sfp", "liq"]
+    },
+    {
+      "id": "pt-2026-1128-eth-long-01",
+      "account": "micro",
+      "symbol": "ETH-USDT",
+      "exchange": "okx",
+      "side": "long",
+      "entryTime": 1795931734,
+      "entryPrice": 1620,
+      "stopPrice": 1598,
+      "targets": [
+        { "price": 1655, "label": "T1", "weight": 0.5 },
+        { "price": 1685, "label": "T2", "weight": 0.5 }
+      ],
+      "margin": 50,
+      "leverage": 20,
+      "status": "open",
+      "notes": "Bull div on 1H RSI into daily POC.",
+      "strategy": "div-long",
+      "tags": ["div"]
+    },
+    {
+      "id": "pt-2026-1129-sol-short-01",
+      "account": "main",
+      "symbol": "SOL-USDT",
+      "exchange": "blofin",
+      "side": "short",
+      "entryTime": 1795946134,
+      "entryPrice": 72.4,
+      "stopPrice": 73.2,
+      "targets": [
+        { "price": 70.8, "label": "T1", "weight": 0.5 },
+        { "price": 69.5, "label": "T2", "weight": 0.5 }
+      ],
+      "riskPct": 1,
+      "status": "open",
+      "notes": "Bear div on 1H + rejection at daily resistance.",
+      "strategy": "div-short",
+      "tags": ["div"]
+    }
+  ]
+}
